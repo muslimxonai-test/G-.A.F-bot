@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G'.A.F — TEST VA PRINT TIZIMI</title>
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%230f172a"/><text x="32" y="40" font-family="Arial, sans-serif" font-size="21" font-weight="bold" fill="%23facc15" text-anchor="middle">GAF</text></svg>' />
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f172a;
+      --surface-2: #162238;
+      --border: #25344f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --green: #10b981;
+      --yellow: #facc15;
+      --yellow-text: #0f172a;
+      --purple: #818cf8;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      color: var(--blue);
+      font-size: 22px;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-blue {
+      background: #60a5fa;
+      color: #071324;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #042117;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #0b0f29;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--yellow-text);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 7px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--blue);
+      color: #061220;
+      border-color: var(--blue);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background: #0a101d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 78px;
+    }
+
+    .quick-subjects {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .quick-subjects span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .chip {
+      background: #17253d;
+      color: #93c5fd;
+      border: 1px solid #283c63;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: #1e3254;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .sub-box {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 10px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .q-item {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+
+    .q-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .q-item-title {
+      font-weight: 600;
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px 16px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    .q-opt.correct {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .bulk-box {
+      background: #09111f;
+      border: 1px dashed var(--blue);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .bulk-box.open {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #132036;
+      color: var(--blue);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: #041d14;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.error {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .a4-preview {
+      background: #ffffff;
+      color: #000000;
+      padding: 28px 34px;
+      border-radius: 8px;
+      max-width: 210mm;
+      margin: 0 auto;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+    }
+
+    .a4-header {
+      border-bottom: 2px solid #000;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .a4-header h2 {
+      font-size: 18px;
+      text-transform: uppercase;
+    }
+
+    .a4-meta {
+      font-size: 13px;
+    }
+
+    .a4-questions {
+      column-count: 2;
+      column-gap: 24px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .a4-q {
+      break-inside: avoid;
+      margin-bottom: 11px;
+    }
+
+    .a4-q-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .a4-key-box {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 2px dashed #000;
+      font-size: 12.5px;
+    }
+
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .key-cell {
+      border: 1px solid #000;
+      padding: 4px 8px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    pre.code-box {
+      background: #060b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      color: #a5f3fc;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      max-height: 420px;
+      white-space: pre-wrap;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0 !important;
+      }
+      .no-print, .header, .tabs, .card-controls {
+        display: none !important;
+      }
+      .tab-panel {
+        display: none !important;
+      }
+      #tab-print {
+        display: block !important;
+      }
+      .a4-preview {
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header no-print">
+      <div>
+        <h1>G'.A.F — TEST VA PRINT TIZIMI</h1>
+        <p>Yaratuvchi: G'offorjonov Abdulaziz Farhodjonovich | 5–8-sinf boshqaruv, test/javob varaqasi, bolalar ro'yxati va Telegram bot</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-dark" onclick="openTab('tab-print'); setTimeout(function(){ window.print(); }, 200);">🖨️ Print (A4) Qilish</button>
+      </div>
+    </div>
+
+    <div class="tabs no-print">
+      <button type="button" class="tab-btn active" data-tab="tab-builder" onclick="openTab('tab-builder')">1. Test Tuzish va Avto-Qo‘shish</button>
+      <button type="button" class="tab-btn" data-tab="tab-print" onclick="openTab('tab-print')">2. Test va Javoblar Varaqasi (A4)</button>
+      <button type="button" class="tab-btn" data-tab="tab-students" onclick="openTab('tab-students')">3. Qatnashgan Bolalar Ro‘yxati (<span id="count-students">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="tab-archive" onclick="openTab('tab-archive')">4. Testlar Arxivi (<span id="count-archive">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="tab-bot" onclick="openTab('tab-bot')">5. Telegram Bot va Zaxira</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <div id="tab-builder" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Yangi Test Tuzish (Fanni O‘zingiz Yozing)</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-dark" onclick="shuffleQuestions()">🔀 Savollarni aralashtirish</button>
+            <button type="button" class="btn btn-dark" onclick="clearAllQuestions()">🗑️ Bo‘limni tozalash</button>
+            <button type="button" class="btn btn-purple" onclick="saveToArchive()">💾 Arxivga Saqlash</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div>
+            <label>Sinf *</label>
+            <select id="meta-grade" onchange="saveCurrentDraft()">
+              <option value="5-sinf">5-sinf</option>
+              <option value="6-sinf">6-sinf</option>
+              <option value="7-sinf">7-sinf</option>
+              <option value="8-sinf" selected>8-sinf</option>
+              <option value="9-sinf">9-sinf</option>
+            </select>
+          </div>
+          <div>
+            <label>Fan nomi (o‘zingiz yozing) *</label>
+            <input type="text" id="meta-subject" value="Tarix" placeholder="Masalan: Tarix" oninput="saveCurrentDraft()" />
+          </div>
+          <div>
+            <label>Sana</label>
+            <input type="date" id="meta-date" onchange="saveCurrentDraft()" />
+          </div>
+          <div>
+            <label>Guruh / Izoh (ixtiyoriy)</label>
+            <input type="text" id="meta-note" placeholder="Masalan: 8-sinf, 16-mavzu" oninput="saveCurrentDraft()" />
+          </div>
+        </div>
+
+        <div class="quick-subjects">
+          <span>Tez yozish uchun:</span>
+          <button type="button" class="chip" onclick="setSubject('Matematika')">Matematika</button>
+          <button type="button" class="chip" onclick="setSubject('Tarix')">Tarix</button>
+          <button type="button" class="chip" onclick="setSubject('Fizika')">Fizika</button>
+          <button type="button" class="chip" onclick="setSubject('Ona tili')">Ona tili</button>
+          <button type="button" class="chip" onclick="setSubject('Ingliz tili')">Ingliz tili</button>
+          <button type="button" class="chip" onclick="setSubject('Informatika')">Informatika</button>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn btn-blue" onclick="saveOrUpdateQuestion()">+ Savol Qo‘shish</button>
+          <button type="button" class="btn btn-dark" onclick="toggleBulkBox()">📋 Tayyor matndan 25 ta savolni birdaniga yuklash</button>
+          <button type="button" class="btn btn-dark" onclick="addSampleQuestion()">⚡ Namuna savol qo‘shish</button>
+          <button type="button" class="btn btn-green" onclick="saveToArchive()">Arxivga Saqlash</button>
+          <button type="button" class="btn btn-purple" onclick="openTab('tab-print')">Test va Javob Varaqasi</button>
+          <button type="button" class="btn btn-yellow" onclick="openTab('tab-bot')">Bot Kodini Olish</button>
+        </div>
+
+        <div id="bulk-box" class="bulk-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--blue);">Tayyor testni birdaniga import qilish (1 tadan 100 tagacha savolni bir zumda qo‘shadi)</strong>
+            <button type="button" class="btn btn-dark btn-sm" onclick="toggleBulkBox()">Yopish ✕</button>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+            Savollar va A) B) C) D) variantlarini pastga tashlang. Oxirida <b>1. B</b> ko‘rinishidagi kalit bo‘lsa, to‘g‘ri javoblarni ham avtomatik belgilaydi!
+          </p>
+          <textarea id="bulk-text" style="min-height:150px;" placeholder="1. Savol matni?
+A) Variant 1
+B) Variant 2
+C) Variant 3
+D) Variant 4
+
+Javoblar:
+1. B"></textarea>
+          <div style="margin-top:10px; display:flex; gap:10px;">
+            <button type="button" class="btn btn-green" onclick="importBulkQuestions()">✅ Barcha savollarni ro‘yxatga qo‘shish</button>
+            <button type="button" class="btn btn-dark" onclick="document.getElementById('bulk-text').value=''">Tozalash</button>
+          </div>
+        </div>
+
+        <div class="sub-box">
+          <div class="card-header" style="margin-bottom:12px;">
+            <div class="card-title" style="font-size:16px;" id="form-mode-title">Savol Yozish Maydoni</div>
+            <label class="checkbox-label">
+              <input type="checkbox" id="auto-add-check" checked />
+              Savol + 4 ta variant yozib tugatilganda avtomatik qo‘shilsin
+            </label>
+          </div>
+
+          <input type="hidden" id="edit-index" value="-1" />
+
+          <div style="margin-bottom:12px;">
+            <label>Savol matni</label>
+            <textarea id="q-text" placeholder="Savol matnini kiriting..." oninput="checkAutoAdd()"></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label>Variant A (0)</label>
+              <input type="text" id="opt-a" placeholder="A variant..." oninput="checkAutoAdd()" />
+            </div>
+            <div>
+              <label>Variant B (1)</label>
+              <input type="text" id="opt-b" placeholder="B variant..." oninput="checkAutoAdd()" />
+            </div>
+            <div>
+              <label>Variant C (2)</label>
+              <input type="text" id="opt-c" placeholder="C variant..." oninput="checkAutoAdd()" />
+            </div>
+            <div>
+              <label>Variant D (3)</label>
+              <input type="text" id="opt-d" placeholder="D variant..." oninput="checkAutoAdd()" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:end; margin-bottom:0;">
+            <div>
+              <label>To‘g‘ri javob</label>
+              <select id="q-correct" onchange="checkAutoAdd(true)">
+                <option value="0">A variant (0)</option>
+                <option value="1" selected>B variant (1)</option>
+                <option value="2">C variant (2)</option>
+                <option value="3">D variant (3)</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-yellow" onclick="saveOrUpdateQuestion()">Savolni Saqlash / Yangilash</button>
+              <button type="button" class="btn btn-dark" onclick="resetQuestionForm()">Maydonlarni Tozalash</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-title" style="font-size:16px;">Qo‘shilgan Savollar Ro‘yxati (<span id="q-count">0</span> ta)</div>
+          </div>
+          <div id="questions-container" class="q-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div id="tab-print" class="tab-panel">
+      <div class="card no-print">
+        <div class="card-header" style="margin-bottom:0;">
+          <div>
+            <div class="card-title">A4 Test va Javoblar Varaqasi</div>
+            <p style="font-size:13px; color:var(--muted); margin-top:4px;">Chop etishga tayyor oq-qora A4 format</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <label class="checkbox-label" style="color:var(--text);">
+              <input type="checkbox" id="toggle-answer-key" checked onchange="renderPrintSheet()" />
+              Pastda javoblar kalitini ko‘rsatish
+            </label>
+            <button type="button" class="btn btn-blue" onclick="window.print()">🖨️ Hozir Chop Etish (Print A4)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="a4-sheet" class="a4-preview"></div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div id="tab-students" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Qatnashgan Bolalar Ro‘yxati va Natijalar</div>
+          <button type="button" class="btn btn-red btn-sm" onclick="clearStudents()">Ro‘yxatni tozalash</button>
+        </div>
+
+        <div class="grid-4" style="align-items:end;">
+          <div>
+            <label>O‘quvchi F.I.Sh</label>
+            <input type="text" id="st-name" placeholder="Masalan: Karimov Ali" />
+          </div>
+          <div>
+            <label>Sinf</label>
+            <input type="text" id="st-grade" value="8-sinf" />
+          </div>
+          <div>
+            <label>To‘g‘ri javoblar soni</label>
+            <input type="number" id="st-score" min="0" placeholder="Masalan: 21" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-green" style="width:100%; justify-content:center;" onclick="addStudent()">+ Natija Qo‘shish</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>O‘quvchi F.I.Sh</th>
+                <th>Sinf</th>
+                <th>Fan / Mavzu</th>
+                <th>Natija</th>
+                <th>Foiz</th>
+                <th>Amal</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4 -->
+    <div id="tab-archive" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Saqlangan Testlar Arxivi</div>
+        </div>
+        <div id="archive-list" class="q-list"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5 -->
+    <div id="tab-bot" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Telegram Bot Uchun Tayyor Matn va JSON Zaxira</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-blue" onclick="copyBotText()">📋 Telegram Matnini Nusxalash</button>
+            <button type="button" class="btn btn-yellow" onclick="copyBotJson()">📦 JSON / Poll Kodini Nusxalash</button>
+            <button type="button" class="btn btn-green" onclick="downloadBackup()">⬇️ Zaxira Fayl (.json) Yuklash</button>
+          </div>
+        </div>
+
+        <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+          Quyida joriy tuzilgan testning Telegram botga yuborish uchun tayyorlangan ko‘rinishi va dasturiy JSON kodi keltirilgan:
+        </p>
+
+        <h4 style="margin:12px 0 6px; color:var(--blue);">1. Telegram Bot Uchun Tayyor Matn:</h4>
+        <pre id="bot-text-preview" class="code-box"></pre>
+
+        <h4 style="margin:16px 0 6px; color:var(--yellow);">2. Bot Uchun JSON / Quiz Poll Massivi:</h4>
+        <pre id="bot-json-preview" class="code-box"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'gaf_test_system_v4';
+    let state = {
+      meta: {
+        grade: '8-sinf',
+        subject: 'Tarix',
+        date: new Date().toISOString().split('T')[0],
+        note: '16-mavzu: O‘rta asrlarda Yaponiya va Koreya'
+      },
+      questions: [],
+      students: [],
+      archive: []
+    };
+
+    let autoAddTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            meta: { ...state.meta, ...(parsed.meta || {}) },
+            questions: Array.isArray(parsed.questions) ? parsed.questions : [],
+            students: Array.isArray(parsed.students) ? parsed.students : [],
+            archive: Array.isArray(parsed.archive) ? parsed.archive : []
+          };
+        }
+      } catch (e) {
+        console.error('Storage yuklashda xato:', e);
+      }
+
+      document.getElementById('meta-grade').value = state.meta.grade || '8-sinf';
+      document.getElementById('meta-subject').value = state.meta.subject || 'Tarix';
+      document.getElementById('meta-date').value = state.meta.date || new Date().toISOString().split('T')[0];
+      document.getElementById('meta-note').value = state.meta.note || '';
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Storage saqlashda xato:', e);
+      }
+      updateBadges();
+    }
+
+    function saveCurrentDraft() {
+      state.meta.grade = document.getElementById('meta-grade').value;
+      state.meta.subject = document.getElementById('meta-subject').value.trim() || 'Tarix';
+      state.meta.date = document.getElementById('meta-date').value;
+      state.meta.note = document.getElementById('meta-note').value.trim();
+      persistState();
+    }
+
+    function showToast(msg, isError) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (isError ? ' error' : '');
+      clearTimeout(el._t);
+      el._t = setTimeout(function() {
+        el.className = 'toast';
+      }, 2600);
+    }
+
+    function openTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+
+      const targetPanel = document.getElementById(tabId);
+      if (targetPanel) targetPanel.classList.add('active');
+
+      const targetBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      if (tabId === 'tab-print') renderPrintSheet();
+      if (tabId === 'tab-students') renderStudents();
+      if (tabId === 'tab-archive') renderArchive();
+      if (tabId === 'tab-bot') renderBotCode();
+    }
+
+    function setSubject(subj) {
+      document.getElementById('meta-subject').value = subj;
+      saveCurrentDraft();
+      showToast('Fan tanlandi: ' + subj);
+    }
+
+    function getFormValues() {
+      return {
+        text: document.getElementById('q-text').value.trim(),
+        options: [
+          document.getElementById('opt-a').value.trim(),
+          document.getElementById('opt-b').value.trim(),
+          document.getElementById('opt-c').value.trim(),
+          document.getElementById('opt-d').value.trim()
+        ],
+        correct: parseInt(document.getElementById('q-correct').value, 10)
+      };
+    }
+
+    function saveOrUpdateQuestion(silent) {
+      const vals = getFormValues();
+      const text = vals.text;
+      const options = vals.options;
+      const correct = vals.correct;
+
+      if (!text || options.some(function(o) { return !o; })) {
+        if (!silent) showToast('Iltimos, savol matni va barcha 4 ta variantni to‘ldiring!', true);
+        return false;
+      }
+
+      const editIdx = parseInt(document.getElementById('edit-index').value, 10);
+      const item = { text: text, options: options, correct: isNaN(correct) ? 0 : correct };
+
+      if (editIdx >= 0 && editIdx < state.questions.length) {
+        state.questions[editIdx] = item;
+        if (!silent) showToast('✅ ' + (editIdx + 1) + '-savol yangilandi!');
+      } else {
+        state.questions.push(item);
+        if (!silent) showToast('✅ Savol qo‘shildi! Jami: ' + state.questions.length + ' ta');
+      }
+
+      persistState();
+      resetQuestionForm();
+      renderQuestions();
+      return true;
+    }
+
+    function checkAutoAdd(immediate) {
+      const autoEnabled = document.getElementById('auto-add-check').checked;
+      const editIdx = parseInt(document.getElementById('edit-index').value, 10);
+      if (!autoEnabled || editIdx >= 0) return;
+
+      const vals = getFormValues();
+      if (!vals.text || vals.options.some(function(o) { return !o; })) return;
+
+      clearTimeout(autoAddTimer);
+      if (immediate) {
+        saveOrUpdateQuestion();
+      } else {
+        autoAddTimer = setTimeout(function() {
+          const current = getFormValues();
+          if (current.text && current.options.every(function(o) { return o.length > 0; })) {
+            saveOrUpdateQuestion();
+          }
+        }, 1200);
+      }
+    }
+
+    function resetQuestionForm() {
+      clearTimeout(autoAddTimer);
+      document.getElementById('edit-index').value = '-1';
+      document.getElementById('form-mode-title').textContent = 'Savol Yozish Maydoni';
+      document.getElementById('q-text').value = '';
+      document.getElementById('opt-a').value = '';
+      document.getElementById('opt-b').value = '';
+      document.getElementById('opt-c').value = '';
+      document.getElementById('opt-d').value = '';
+      document.getElementById('q-correct').value = '0';
+    }
+
+    function editQuestion(idx) {
+      const q = state.questions[idx];
+      if (!q) return;
+      document.getElementById('edit-index').value = idx;
+      document.getElementById('form-mode-title').textContent = (idx + 1) + '-savolni tahrirlash';
+      document.getElementById('q-text').value = q.text;
+      document.getElementById('opt-a').value = q.options[0];
+      document.getElementById('opt-b').value = q.options[1];
+      document.getElementById('opt-c').value = q.options[2];
+      document.getElementById('opt-d').value = q.options[3];
+      document.getElementById('q-correct').value = String(q.correct);
+      document.getElementById('q-text').focus();
+    }
+
+    function deleteQuestion(idx) {
+      state.questions.splice(idx, 1);
+      persistState();
+      renderQuestions();
+      showToast('Savol o‘chirildi');
+    }
+
+    function addSampleQuestion() {
+      state.questions.push({
+        text: 'O‘rta asr Yaponiyasida amalda davlat boshqaruvini o‘z qo‘lida tutib turgan harbiy hukmdor unvoni qanday atalgan?',
+        options: ['Mikado', 'Syogun', 'Daymyo', 'Xon'],
+        correct: 1
+      });
+      persistState();
+      renderQuestions();
+      showToast('⚡ Namuna savol qo‘shildi!');
+    }
+
+    function shuffleQuestions() {
+      if (state.questions.length < 2) {
+        showToast('Aralashtirish uchun kamida 2 ta savol bo‘lishi kerak', true);
+        return;
+      }
+      for (let i = state.questions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = state.questions[i];
+        state.questions[i] = state.questions[j];
+        state.questions[j] = tmp;
+      }
+      persistState();
+      renderQuestions();
+      showToast('🔀 Savollar aralashtirildi');
+    }
+
+    function clearAllQuestions() {
+      if (!state.questions.length) return;
+      if (confirm('Barcha qo‘shilgan savollarni o‘chirmoqchimisiz?')) {
+        state.questions = [];
+        persistState();
+        renderQuestions();
+        showToast('Bo‘lim tozalandi');
+      }
+    }
+
+    function toggleBulkBox() {
+      document.getElementById('bulk-box').classList.toggle('open');
+    }
+
+    function importBulkQuestions() {
+      const raw = document.getElementById('bulk-text').value.trim();
+      if (!raw) {
+        showToast('Matn maydoni bo‘sh!', true);
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/).map(function(l) { return l.trim(); }).filter(Boolean);
+      const answerMap = {};
+      const letterToIdx = { A: 0, B: 1, C: 2, D: 3 };
+
+      lines.forEach(function(line) {
+        const keyMatch = line.match(/^(\d+)[\.\)\-\:]\s*([ABCD])\b/i);
+        if (keyMatch) {
+          answerMap[parseInt(keyMatch[1], 10)] = letterToIdx[keyMatch[2].toUpperCase()];
+        }
+      });
+
+      const parsed = [];
+      let currentQ = null;
+
+      lines.forEach(function(line) {
+        if (/^(\d+)[\.\)\-\:]\s*([ABCD])\b/i.test(line)) return;
+
+        const qMatch = line.match(/^(\d+)[\.\)]\s+(.+)$/);
+        const optMatch = line.match(/^([ABCD])[\.\)]\s+(.+)$/i);
+
+        if (qMatch && !optMatch) {
+          if (currentQ && currentQ.options.length === 4) {
+            parsed.push(currentQ);
+          }
+          currentQ = {
+            num: parseInt(qMatch[1], 10),
+            text: qMatch[2].trim(),
+            options: [],
+            correct: 0
+          };
+        } else if (optMatch && currentQ) {
+          const idx = letterToIdx[optMatch[1].toUpperCase()];
+          currentQ.options[idx] = optMatch[2].trim();
+        } else if (currentQ && currentQ.options.length === 0) {
+          currentQ.text += ' ' + line;
+        }
+      });
+
+      if (currentQ && currentQ.options.length === 4) {
+        parsed.push(currentQ);
+      }
+
+      let addedCount = 0;
+      parsed.forEach(function(item) {
+        if (item.options.filter(Boolean).length === 4) {
+          const correct = answerMap[item.num] !== undefined ? answerMap[item.num] : 0;
+          state.questions.push({
+            text: item.text,
+            options: item.options,
+            correct: correct
+          });
+          addedCount++;
+        }
+      });
+
+      if (addedCount > 0) {
+        persistState();
+        renderQuestions();
+        document.getElementById('bulk-text').value = '';
+        toggleBulkBox();
+        showToast('🎉 ' + addedCount + ' ta savol muvaffaqiyatli qo‘shildi!');
+      } else {
+        showToast('Savollar formati aniqlanmadi. Har bir savolda 1. Savol va A) B) C) D) bo‘lishi kerak.', true);
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      document.getElementById('q-count').textContent = state.questions.length;
+
+      if (!state.questions.length) {
+        container.innerHTML = '<div style="color:var(--muted); font-size:13.5px; padding:12px;">Hozircha savollar yo‘q. Yuqoridagi maydondan qo‘shing yoki «Tayyor matndan 25 ta savolni birdaniga yuklash» tugmasini bosing.</div>';
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = state.questions.map(function(q, idx) {
+        const optsHtml = q.options.map(function(opt, oIdx) {
+          const isCorr = oIdx === q.correct;
+          return '<div class="q-opt ' + (isCorr ? 'correct' : '') + '">' + letters[oIdx] + ') ' + escapeHtml(opt) + (isCorr ? ' ✓' : '') + '</div>';
+        }).join('');
+
+        return (
+          '<div class="q-item">' +
+            '<div class="q-item-top">' +
+              '<div class="q-item-title">' + (idx + 1) + '. ' + escapeHtml(q.text) + '</div>' +
+              '<div style="display:flex; gap:6px; flex-shrink:0;">' +
+                '<button type="button" class="btn btn-dark btn-sm" onclick="editQuestion(' + idx + ')">✏️</button>' +
+                '<button type="button" class="btn btn-red btn-sm" onclick="deleteQuestion(' + idx + ')">🗑️</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="q-options">' + optsHtml + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderPrintSheet() {
+      saveCurrentDraft();
+      const sheet = document.getElementById('a4-sheet');
+      const showKey = document.getElementById('toggle-answer-key').checked;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      if (!state.questions.length) {
+        sheet.innerHTML = '<p style="text-align:center; padding:40px; color:#333;">Chop etish uchun avval «1. Test Tuzish» bo‘limida savollar qo‘shing.</p>';
+        return;
+      }
+
+      const qHtml = state.questions.map(function(q, i) {
+        const opts = q.options.map(function(opt, oi) {
+          return '<div>' + letters[oi] + ') ' + escapeHtml(opt) + '</div>';
+        }).join('');
+        return '<div class="a4-q"><div class="a4-q-title">' + (i + 1) + '. ' + escapeHtml(q.text) + '</div><div>' + opts + '</div></div>';
+      }).join('');
+
+      const keyHtml = showKey ? (
+        '<div class="a4-key-box">' +
+          '<strong>TO‘G‘RI JAVOBLAR KALITI:</strong>' +
+          '<div class="key-grid">' +
+            state.questions.map(function(q, i) {
+              return '<div class="key-cell">' + (i + 1) + ' — ' + letters[q.correct] + '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>'
+      ) : '';
+
+      sheet.innerHTML =
+        '<div class="a4-header">' +
+          '<div>' +
+            '<h2>' + escapeHtml(state.meta.grade) + ' | ' + escapeHtml(state.meta.subject) + '</h2>' +
+            '<div class="a4-meta">' + escapeHtml(state.meta.note || 'Nazorat testi') + '</div>' +
+          '</div>' +
+          '<div class="a4-meta" style="text-align:right;">' +
+            '<div>Sana: <b>' + escapeHtml(state.meta.date) + '</b></div>' +
+            '<div>O‘quvchi F.I.Sh: _______________________</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="a4-questions">' + qHtml + '</div>' +
+        keyHtml;
+    }
+
+    function addStudent() {
+      const name = document.getElementById('st-name').value.trim();
+      const grade = document.getElementById('st-grade').value.trim() || state.meta.grade;
+      const score = parseInt(document.getElementById('st-score').value, 10);
+      const total = state.questions.length || 25;
+
+      if (!name || isNaN(score)) {
+        showToast('O‘quvchi ismi va to‘g‘ri javoblar sonini kiriting!', true);
+        return;
+      }
+
+      const percent = Math.round((score / total) * 100);
+      state.students.push({
+        name: name,
+        grade: grade,
+        topic: state.meta.subject + ' (' + (state.meta.note || state.meta.date) + ')',
+        score: score + ' / ' + total,
+        percent: percent + '%'
+      });
+
+      document.getElementById('st-name').value = '';
+      document.getElementById('st-score').value = '';
+      persistState();
+      renderStudents();
+      showToast('O‘quvchi natijasi qo‘shildi');
+    }
+
+    function deleteStudent(idx) {
+      state.students.splice(idx, 1);
+      persistState();
+      renderStudents();
+    }
+
+    function clearStudents() {
+      if (!state.students.length) return;
+      if (confirm('O‘quvchilar ro‘yxatini tozalaysizmi?')) {
+        state.students = [];
+        persistState();
+        renderStudents();
+      }
+    }
+
+    function renderStudents() {
+      const tbody = document.getElementById('students-tbody');
+      if (!state.students.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted);">Hozircha o‘quvchilar natijasi kiritilmagan.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.students.map(function(s, i) {
+        return (
+          '<tr>' +
+            '<td>' + (i + 1) + '</td>' +
+            '<td><b>' + escapeHtml(s.name) + '</b></td>' +
+            '<td>' + escapeHtml(s.grade) + '</td>' +
+            '<td>' + escapeHtml(s.topic) + '</td>' +
+            '<td>' + escapeHtml(s.score) + '</td>' +
+            '<td><span style="color:#34d399; font-weight:700;">' + escapeHtml(s.percent) + '</span></td>' +
+            '<td><button type="button" class="btn btn-red btn-sm" onclick="deleteStudent(' + i + ')">O‘chirish</button></td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    function saveToArchive() {
+      saveCurrentDraft();
+      if (!state.questions.length) {
+        showToast('Arxivga saqlash uchun kamida 1 ta savol qo‘shing!', true);
+        return;
+      }
+
+      state.archive.unshift({
+        id: Date.now(),
+        title: state.meta.grade + ' — ' + state.meta.subject + ' (' + (state.meta.note || state.meta.date) + ')',
+        date: state.meta.date,
+        count: state.questions.length,
+        meta: Object.assign({}, state.meta),
+        questions: JSON.parse(JSON.stringify(state.questions))
+      });
+
+      persistState();
+      renderArchive();
+      showToast('💾 Test arxivga saqlandi!');
+    }
+
+    function loadFromArchive(idx) {
+      const item = state.archive[idx];
+      if (!item) return;
+      state.meta = Object.assign({}, item.meta);
+      state.questions = JSON.parse(JSON.stringify(item.questions));
+      persistState();
+      loadState();
+      renderQuestions();
+      openTab('tab-builder');
+      showToast('Arxivdagi test yuklandi!');
+    }
+
+    function deleteArchive(idx) {
+      state.archive.splice(idx, 1);
+      persistState();
+      renderArchive();
+      showToast('Arxivdan o‘chirildi');
+    }
+
+    function renderArchive() {
+      const container = document.getElementById('archive-list');
+      if (!state.archive.length) {
+        container.innerHTML = '<div style="color:var(--muted); font-size:13.5px;">Arxivda saqlangan testlar yo‘q.</div>';
+        return;
+      }
+      container.innerHTML = state.archive.map(function(item, idx) {
+        return (
+          '<div class="q-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">' +
+            '<div>' +
+              '<div style="font-weight:700; font-size:15px;">' + escapeHtml(item.title) + '</div>' +
+              '<div style="font-size:12.5px; color:var(--muted);">Sana: ' + escapeHtml(item.date) + ' | Savollar soni: ' + item.count + ' ta</div>' +
+            '</div>' +
+            '<div style="display:flex; gap:8px;">' +
+              '<button type="button" class="btn btn-blue btn-sm" onclick="loadFromArchive(' + idx + ')">📂 Ochish</button>' +
+              '<button type="button" class="btn btn-red btn-sm" onclick="deleteArchive(' + idx + ')">🗑️</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function buildBotText() {
+      const letters = ['A', 'B', 'C', 'D'];
+      const header = '📚 ' + state.meta.grade + ' | ' + state.meta.subject + '\n📝 ' + (state.meta.note || 'Test') + '\n📅 Sana: ' + state.meta.date + '\n\n';
+      const body = state.questions.map(function(q, i) {
+        const opts = q.options.map(function(o, oi) {
+          return letters[oi] + ') ' + o;
+        }).join('\n');
+        return (i + 1) + '. ' + q.text + '\n' + opts;
+      }).join('\n\n');
+      const key = '\n\n✅ To‘g‘ri javoblar:\n' + state.questions.map(function(q, i) {
+        return (i + 1) + '-' + letters[q.correct];
+      }).join(', ');
+      return header + body + key;
+    }
+
+    function renderBotCode() {
+      saveCurrentDraft();
+      const textBox = document.getElementById('bot-text-preview');
+      const jsonBox = document.getElementById('bot-json-preview');
+
+      if (!state.questions.length) {
+        textBox.textContent = 'Hozircha savollar kiritilmagan.';
+        jsonBox.textContent = '[]';
+        return;
+      }
+
+      textBox.textContent = buildBotText();
+      jsonBox.textContent = JSON.stringify({
+        grade: state.meta.grade,
+        subject: state.meta.subject,
+        note: state.meta.note,
+        date: state.meta.date,
+        questions: state.questions
+      }, null, 2);
+    }
+
+    function copyBotText() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(buildBotText());
+      }
+      showToast('📋 Telegram matni nusxalandi!');
+    }
+
+    function copyBotJson() {
+      const json = document.getElementById('bot-json-preview').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(json);
+      }
+      showToast('📦 JSON kodi nusxalandi!');
+    }
+
+    function downloadBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'GAF_Test_Zaxira_' + state.meta.date + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function updateBadges() {
+      document.getElementById('count-students').textContent = state.students.length;
+      document.getElementById('count-archive').textContent = state.archive.length;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      loadState();
+      renderQuestions();
+      renderPrintSheet();
+      renderStudents();
+      renderArchive();
+      renderBotCode();
+      updateBadges();
+    });
+  </script>
+</body>
+</html>
